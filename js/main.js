@@ -1,45 +1,62 @@
-const menuToggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".nav");
-const navLinks = document.querySelectorAll(".nav__list a");
-
 /*
 =========================================
 CLIENT CONFIGURATION
 Change these values for each new client.
 =========================================
 */
+
 const businessConfig = {
-    name: "Voltix Instalaciones Eléctricas",
-    whatsapp: "5490000000000",
-    phone: "+54 9 000 000-0000",
-    city: "Córdoba",
-    province: "Córdoba",
-    country: "Argentina",
-    email: "contacto@voltix.com.ar",
-    instagram: "",
-    googleRating: "4.9",
-    reviewCount: "50+",
-    whatsappMessage:
-        "Hola, vi su página web y quisiera consultar por un trabajo eléctrico.",
+    name: "Copperline Electric",
+
+    phone: "(512) 555-0184",
+
+    phoneRaw: "15125550184",
+
+    city: "Austin",
+
+    state: "Texas",
+
+    country: "United States",
+
+    email: "hello@copperlineelectric.com",
+
+    smsMessage:
+        "Hi, I found your website and I'd like to request a quote for electrical work.",
 };
-const whatsappLinks = document.querySelectorAll("[data-whatsapp]");
-const phoneLinks = document.querySelectorAll("[data-phone]");
-const businessNameElements = document.querySelectorAll("[data-business-name]");
-const cityElements = document.querySelectorAll("[data-city]");
 
 
-whatsappLinks.forEach((link) => {
+/* =========================================
+   BUSINESS DATA
+========================================= */
+
+const callLinks = document.querySelectorAll("[data-call]");
+const smsLinks = document.querySelectorAll("[data-sms]");
+const phoneElements = document.querySelectorAll("[data-phone-text]");
+const businessNameElements =
+    document.querySelectorAll("[data-business-name]");
+const cityElements =
+    document.querySelectorAll("[data-city]");
+const emailLinks =
+    document.querySelectorAll("[data-email]");
+
+
+callLinks.forEach((link) => {
+    link.href = `tel:+${businessConfig.phoneRaw}`;
+});
+
+
+smsLinks.forEach((link) => {
     const message = encodeURIComponent(
-        businessConfig.whatsappMessage
+        businessConfig.smsMessage
     );
 
     link.href =
-        `https://wa.me/${businessConfig.whatsapp}?text=${message}`;
+        `sms:+${businessConfig.phoneRaw}?body=${message}`;
 });
 
-phoneLinks.forEach((link) => {
-    link.href = `tel:${businessConfig.phone.replace(/\s+/g, "")}`;
-    link.textContent = businessConfig.phone;
+
+phoneElements.forEach((element) => {
+    element.textContent = businessConfig.phone;
 });
 
 
@@ -52,30 +69,75 @@ cityElements.forEach((element) => {
     element.textContent = businessConfig.city;
 });
 
+emailLinks.forEach((link) => {
+    link.href = `mailto:${businessConfig.email}`;
+    link.textContent = businessConfig.email;
+});
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+const menuToggle =
+    document.querySelector(".menu-toggle");
+
+const nav =
+    document.querySelector(".nav");
+
+const navLinks =
+    document.querySelectorAll(".nav__list a");
+
+
 function closeMenu() {
     nav.classList.remove("nav--open");
-    menuToggle.classList.remove("menu-toggle--active");
 
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Abrir menú");
+    menuToggle.classList.remove(
+        "menu-toggle--active"
+    );
 
-    document.body.classList.remove("menu-open");
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        "Open menu"
+    );
+
+    document.body.classList.remove(
+        "menu-open"
+    );
 }
 
 
 function openMenu() {
     nav.classList.add("nav--open");
-    menuToggle.classList.add("menu-toggle--active");
 
-    menuToggle.setAttribute("aria-expanded", "true");
-    menuToggle.setAttribute("aria-label", "Cerrar menú");
+    menuToggle.classList.add(
+        "menu-toggle--active"
+    );
 
-    document.body.classList.add("menu-open");
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "true"
+    );
+
+    menuToggle.setAttribute(
+        "aria-label",
+        "Close menu"
+    );
+
+    document.body.classList.add(
+        "menu-open"
+    );
 }
 
 
 menuToggle.addEventListener("click", () => {
-    const isOpen = nav.classList.contains("nav--open");
+
+    const isOpen =
+        nav.classList.contains("nav--open");
 
     if (isOpen) {
         closeMenu();
@@ -84,51 +146,102 @@ menuToggle.addEventListener("click", () => {
     }
 });
 
-document.addEventListener("keydown", (event) => {
-    if (
-        event.key === "Escape" &&
-        nav.classList.contains("nav--open")
-    ) {
-        closeMenu();
-        menuToggle.focus();
-    }
-});
-
 
 navLinks.forEach((link) => {
-    link.addEventListener("click", closeMenu);
+    link.addEventListener(
+        "click",
+        closeMenu
+    );
 });
 
-const revealElements = document.querySelectorAll(".reveal");
 
-const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    },
-    {
-        threshold: 0.15,
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (
+            event.key === "Escape" &&
+            nav.classList.contains("nav--open")
+        ) {
+            closeMenu();
+            menuToggle.focus();
+        }
+
     }
 );
+
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+
+const revealObserver =
+    new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        "is-visible"
+                    );
+
+                    observer.unobserve(
+                        entry.target
+                    );
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.15,
+        }
+    );
+
 
 revealElements.forEach((element) => {
     revealObserver.observe(element);
 });
 
-const siteHeader = document.querySelector(".site-header");
+
+/* =========================================
+   HEADER SCROLL STATE
+========================================= */
+
+const siteHeader =
+    document.querySelector(".site-header");
+
 
 function updateHeaderOnScroll() {
+
     if (window.scrollY > 40) {
-        siteHeader.classList.add("site-header--scrolled");
+
+        siteHeader.classList.add(
+            "site-header--scrolled"
+        );
+
     } else {
-        siteHeader.classList.remove("site-header--scrolled");
+
+        siteHeader.classList.remove(
+            "site-header--scrolled"
+        );
+
     }
+
 }
 
-window.addEventListener("scroll", updateHeaderOnScroll);
+
+window.addEventListener(
+    "scroll",
+    updateHeaderOnScroll
+);
+
 
 updateHeaderOnScroll();
