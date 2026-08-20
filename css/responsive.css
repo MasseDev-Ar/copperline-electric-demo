@@ -1,0 +1,423 @@
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 960px) {
+
+
+    .hero__container {
+        grid-template-columns: 1fr;
+
+        gap: 60px;
+
+        padding-top: 100px;
+    }
+
+    .hero__content {
+        max-width: 700px;
+    }
+
+    .hero__visual {
+        justify-content: flex-start;
+    }
+
+    .hero__image-wrapper {
+        width: min(80%, 560px);
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+
+    :root {
+        --container-padding: 18px;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .brand__text {
+        font-size: 1.2rem;
+    }
+
+    .navbar .button {
+        display: none;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        padding-top: 72px;
+    }
+
+    .hero__container {
+        padding-top: 70px;
+        padding-bottom: 50px;
+
+        gap: 50px;
+    }
+
+    .hero__title {
+        font-size: clamp(3.4rem, 17vw, 5.2rem);
+    }
+
+    .hero__description {
+        margin-top: 24px;
+
+        font-size: 0.95rem;
+    }
+
+    .hero__actions {
+        align-items: stretch;
+        flex-direction: column;
+
+        gap: 20px;
+
+        margin-top: 30px;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .text-link {
+        justify-content: center;
+    }
+
+
+    /* Features */
+
+    .hero__features {
+        flex-direction: column;
+
+        margin-top: 42px;
+    }
+
+    .hero__feature {
+        padding: 14px 0;
+    }
+
+    .hero__feature + .hero__feature {
+        padding-left: 0;
+
+        border-left: 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+
+    /* Image */
+
+    .hero__image-wrapper {
+        width: 100%;
+    }
+
+    .hero__badge {
+        right: 0;
+        bottom: 20px;
+    }
+
+    .technical-label {
+        display: none;
+    }
+
+
+    /* Bottom line */
+
+    .hero__line-content {
+        justify-content: flex-start;
+
+        overflow-x: auto;
+    }
+
+    .hero__line-content::-webkit-scrollbar {
+        display: none;
+    }
+
+}
+
+/* =========================================
+   SERVICES / WORK PROCESS
+========================================= */
+
+@media (max-width: 960px) {
+
+    .section-heading {
+        grid-template-columns: 70px 1fr;
+    }
+
+    .service-item {
+        grid-template-columns: 70px 1fr 40px;
+    }
+
+    .service-item__content {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .work-process__container {
+        grid-template-columns: 1fr;
+
+        gap: 70px;
+    }
+
+    .work-process__visual {
+        max-width: 650px;
+    }
+
+    .work-process__image-wrapper {
+        min-height: 600px;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .services,
+    .work-process {
+        padding: 90px 0;
+    }
+
+    .section-heading {
+        display: block;
+
+        margin-bottom: 50px;
+    }
+
+    .section-heading__index {
+        display: block;
+
+        margin-bottom: 24px;
+    }
+
+    .section-title {
+        font-size: clamp(3rem, 15vw, 4.7rem);
+    }
+
+
+    /* Services */
+
+    .service-item {
+        grid-template-columns: 42px 1fr;
+
+        gap: 14px;
+
+        padding: 28px 0;
+    }
+
+    .service-item:hover {
+        padding-inline: 0;
+    }
+
+    .service-item__content {
+        gap: 10px;
+    }
+
+    .service-item__symbol {
+        display: none;
+    }
+
+    .service-item h3 {
+        font-size: 1.8rem;
+    }
+
+
+    /* Work */
+
+    .work-process__container {
+        gap: 55px;
+    }
+
+    .work-process__image-wrapper {
+        min-height: 470px;
+    }
+
+    .work-process__intro {
+        font-size: 0.92rem;
+    }
+
+    .work-step {
+        grid-template-columns: 50px 1fr;
+    }
+
+}
+
+/* =========================================
+   PROJECTS / TRUST / TESTIMONIALS
+========================================= */
+
+@media (max-width: 960px) {
+
+    .projects__grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 480px 300px;
+    }
+
+    .project--large {
+        grid-column: 1 / 3;
+        grid-row: auto;
+    }
+
+    .trust__container {
+        grid-template-columns: 1fr;
+
+        gap: 70px;
+    }
+
+    .testimonials__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial + .testimonial {
+        border-left: 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .projects,
+    .trust,
+    .testimonials {
+        padding: 90px 0;
+    }
+
+    .projects__grid {
+        display: block;
+    }
+
+    .project {
+        height: 360px;
+
+        margin-bottom: 14px;
+    }
+
+    .project--large {
+        height: 480px;
+    }
+
+    .project__overlay {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+    }
+
+
+    /* Trust */
+
+    .trust__container {
+        gap: 50px;
+    }
+
+    .stat {
+        grid-template-columns: 120px 1fr;
+
+        min-height: 120px;
+    }
+
+
+    /* Testimonials */
+
+    .testimonials__header {
+        display: block;
+
+        margin-bottom: 50px;
+    }
+
+    .testimonials__google {
+        display: block;
+
+        margin-top: 25px;
+    }
+
+    .testimonial {
+        min-height: 310px;
+
+        padding: 28px 0;
+    }
+
+}
+/* =========================================
+   ABOUT / CTA / FOOTER
+========================================= */
+
+@media (max-width: 960px) {
+
+    .about__container,
+    .final-cta__container {
+        grid-template-columns: 1fr;
+
+        gap: 70px;
+    }
+
+    .coverage {
+        max-width: 650px;
+    }
+
+    .footer__container {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 60px;
+    }
+
+    .footer__brand {
+        grid-column: 1 / 3;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .about {
+        padding: 90px 0;
+    }
+
+    .coverage {
+        padding: 30px 24px;
+    }
+
+    .final-cta {
+        padding: 90px 0;
+    }
+
+    .final-cta__container {
+        gap: 50px;
+    }
+
+    .final-cta h2 {
+        font-size: clamp(3.8rem, 18vw, 6rem);
+    }
+
+    .footer {
+        padding-top: 60px;
+    }
+
+    .footer__container {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding-bottom: 50px;
+    }
+
+    .footer__brand {
+        grid-column: auto;
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+}
